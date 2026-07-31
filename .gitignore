@@ -1,0 +1,18 @@
+# Build products
+/build/
+/dist/
+
+# Local signing material
+/.signing/
+*.keystore
+*.jks
+
+# Packaged binaries are published through GitHub Releases
+*.apk
+*.apks
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+*.iml
