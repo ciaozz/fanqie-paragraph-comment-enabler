@@ -15,13 +15,15 @@ key_alias=${SIGNING_KEY_ALIAS:-fanqie-paragraph-comment-enabler}
 key_password=${SIGNING_KEY_PASSWORD:-$keystore_password}
 unsigned_apk="$build_dir/fanqie-tablet-xposed-unsigned.apk"
 aligned_apk="$build_dir/fanqie-tablet-xposed-aligned.apk"
-signed_apk="$outputs_dir/fanqie-paragraph-comment-enabler-1.3.1.apk"
+signed_apk="$outputs_dir/fanqie-paragraph-comment-enabler-2.0.1.apk"
 
 rm -rf "$build_dir"
 mkdir -p "$build_dir/stubs" "$build_dir/classes" "$build_dir/dex" "$build_dir/assets" "$outputs_dir" "$signing_dir"
 
 find "$project_dir/stubs" -name '*.java' -print0 |
-  xargs -0 "$java_home/bin/javac" -source 8 -target 8 -d "$build_dir/stubs"
+  xargs -0 "$java_home/bin/javac" -source 8 -target 8 \
+    -cp "$android_jar" \
+    -d "$build_dir/stubs"
 
 find "$project_dir/src" -name '*.java' -print0 |
   xargs -0 "$java_home/bin/javac" -source 8 -target 8 \
@@ -41,8 +43,8 @@ find "$build_dir/classes" -name '*.class' -print0 |
   --manifest "$project_dir/AndroidManifest.xml" \
   --min-sdk-version 30 \
   --target-sdk-version 35 \
-  --version-code 5 \
-  --version-name 1.3.1 \
+  --version-code 8 \
+  --version-name 2.0.1 \
   -o "$unsigned_apk" \
   "$build_dir/resources.zip"
 

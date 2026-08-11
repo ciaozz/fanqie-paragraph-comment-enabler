@@ -14,9 +14,20 @@ printf '%s\n' "$code" | grep -F 'IIsPadConfig$$Impl' >/dev/null
 printf '%s\n' "$code" | grep -F 'IAndroidPadFitConfig$$Impl' >/dev/null
 printf '%s\n' "$code" | grep -F 'com.dragon.read.social.reader.a' >/dev/null
 printf '%s\n' "$code" | grep -F 'com.dragon.community.impl.reader.f1' >/dev/null
+printf '%s\n' "$code" | grep -F 'com.dragon.read.social.reader.i' >/dev/null
+printf '%s\n' "$code" | grep -F 'com.dragon.community.impl.reader.m1' >/dev/null
+printf '%s\n' "$code" | grep -F 'com.dragon.community.impl.reader.c2' >/dev/null
+printf '%s\n' "$code" | grep -F 'com.dragon.community.impl.reader.KmpReaderSwitchRemoteConfig' >/dev/null
+printf '%s\n' "$code" | grep -F 'com.dragon.community.api.CSSReaderApi' >/dev/null
+printf '%s\n' "$code" | grep -F 'readerSwitchService' >/dev/null
+printf '%s\n' "$code" | grep -F 'dalvik/system/DexFile' >/dev/null
 printf '%s\n' "$code" | grep -F 'paragraph-comment capability' >/dev/null
 printf '%s\n' "$code" | grep -F 'recommended/author paragraph-comment capability' >/dev/null
 printf '%s\n' "$code" | grep -F 'findAndHookMethod' >/dev/null
 printf '%s\n' "$code" | grep -F 'findAndHookConstructor' >/dev/null
+if printf '%s\n' "$code" | grep -F 'hookMethod' | grep -F 'XposedBridge' >/dev/null; then
+  echo "FAIL: module uses Vector-incompatible XposedBridge.hookMethod"
+  exit 1
+fi
 
-echo "PASS: Xposed module contains tablet and paragraph-comment hooks"
+echo "PASS: Xposed module contains legacy, modern, and universal hooks"
